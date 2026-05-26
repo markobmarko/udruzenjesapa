@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Galerija štićenika | Šapa Banja Luka</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .galerija-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+        .pas-kartica { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .pas-kartica img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">NASLOVNA</a> | <a href="/about">O NAMA</a> | <a href="/udomi">UDOMI NAS</a> | <a href="/galerija">GALERIJA</a>
+    </nav>
+
+    <div class="container">
+        <h1>Naši štićenici u potrazi za domom</h1>
+        <p>Svaki od ovih pasa ima svoju priču, karakter i neizmernu želju da postane deo vaše porodice.</p>
+
+        <div class="galerija-grid">
+            {% for pas in psi %}
+            <div class="pas-kartica">
+                <img src="{{ pas.slika }}" alt="{{ pas.ime }}">
+                <h3>{{ pas.ime }}</h3>
+                <p>Pol: {{ pas.pol }} | Starost: {{ pas.starost }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <section style="margin-top: 50px;">
+            <h2>Zašto je važno upoznati karakter psa pre udomljavanja?</h2>
+            <p>U našem azilu u Banja Luci provodimo sate analizirajući ponašanje svakog psa. Nisu svi psi za svakoga. Neki su izuzetno aktivni i zahtevaju vlasnike koji trče, dok su drugi "kauč krompiri" koji traže penzionere sa kojima će provoditi mirne popodneve. Ova galerija je tek prvi korak – pozivamo vas da nas posetite i lično upoznate ove divne duše...</p>
+            </section>
+    </div>
+</body>
+</html>
